@@ -8,7 +8,8 @@
 The throwaway crate repository that proves the template: one function with its tests (run them
 with `cargo test`), one proof, and a falsification patch. Every shared workflow runs against this
 repository, from a release tag of partsfoundry/crate-workflows, and the repository is deleted after. Its
-release path is rehearsed with `dry-run` only; nothing here is published.
+release path runs with `dry-run` only, and the manifest carries `publish = false`, so the rehearsal
+takes the `cargo package` path and nothing here reaches crates.io.
 
 ## EXAMPLES
 

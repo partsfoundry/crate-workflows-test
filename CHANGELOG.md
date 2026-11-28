@@ -6,6 +6,8 @@ sentence beside it.
 ## Unreleased
 
 - First version.
+- The manifest carries `publish = false` and an unanchored `include` list, so the release dry run
+  rehearses the `cargo package` path a held crate takes.
 - The callers pin `nifeos/crate-workflows@55978d1`, which adds gates for passive voice, history phrases and function length.
 
 ## BUGS

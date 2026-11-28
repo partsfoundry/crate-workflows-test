@@ -18,3 +18,5 @@ jobs:
     with:
       # Bare-metal targets the crate builds for, space-separated; empty for a host-only crate.
       targets: ''
+      # A fixture that nobody publishes, so the manifest carries publish = false.
+      allow-unpublished: true
