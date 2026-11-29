@@ -4,6 +4,11 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
+# A fixture that nobody publishes: its release dry run takes the cargo package path, as every crate
+# held from crates.io does. The include patterns are unanchored on purpose: they match at any depth,
+# so a release job that leaves its own files inside the crate's tree fails the rehearsal here.
+include = ["src/", "LICENSE-*", "README.md", "CHANGELOG.md"]
+publish = false
 
 [lints.rust]
 missing_docs = "deny"
