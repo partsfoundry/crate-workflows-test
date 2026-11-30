@@ -14,9 +14,12 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: partsfoundry/crate-workflows/.github/workflows/check.yml@ba1133138dfb5d5c150065467b5fcbc3097d4f79
+    uses: partsfoundry/crate-workflows/.github/workflows/check.yml@0a4d991e31fc77be19b8c5ecb769d4dc6b58e2db
     with:
       # Bare-metal targets the crate builds for, space-separated; empty for a host-only crate.
       targets: ''
+      # Features that cannot be combined, space-separated, left out of the all-features clippy pass.
+      # Empty lints with every feature, the strict default; list a feature only with the reason beside it.
+      exclude-features: ''
       # A fixture that nobody publishes, so the manifest carries publish = false.
       allow-unpublished: true
