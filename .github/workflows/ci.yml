@@ -21,3 +21,5 @@ jobs:
       # Features that cannot be combined, space-separated, left out of the all-features clippy pass.
       # Empty lints with every feature, the strict default; list a feature only with the reason beside it.
       exclude-features: ''
+      # A fixture that nobody publishes, so the manifest carries publish = false.
+      allow-unpublished: true
