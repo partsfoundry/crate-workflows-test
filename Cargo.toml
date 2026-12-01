@@ -2,6 +2,7 @@
 name = "crate_workflows_test"
 version = "0.1.0"
 edition = "2024"
+description = "A throwaway crate that runs every shared workflow of partsfoundry/crate-workflows, so a change there is proven before a crate adopts it; never published"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
 # A fixture that nobody publishes: its release dry run takes the cargo package path, as every crate
