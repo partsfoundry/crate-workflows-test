@@ -19,3 +19,6 @@ unsafe_op_in_unsafe_fn = "deny"
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
 
 [dependencies]
+# An exercise only: a sibling crate of the organization that crates.io does not have yet, so the
+# release rehearsal must stand in for it.
+memory_address_kinds = { version = "0.1.0", git = "https://github.com/partsfoundry/memory_address_kinds", rev = "15bc377ed2e6abf1d6ecefaaddfb3003a3a23f90" }

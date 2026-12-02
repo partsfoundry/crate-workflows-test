@@ -5,6 +5,9 @@
 //! every reusable workflow against this crate; if a gate cannot pass here, it is broken, and no
 //! crate repository should be finding that out.
 
+// The exercise's sibling dependency, linked so the build uses it.
+use memory_address_kinds as _;
+
 /// Adds two percentages, saturating at 100.
 ///
 /// ```
