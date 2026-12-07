@@ -14,4 +14,4 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@3c0f2cc0051d566f326ee1b87827b72af54484cd
+    uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@f205f03b5bc2901e65d26142f9e1cdfef54ff87f
