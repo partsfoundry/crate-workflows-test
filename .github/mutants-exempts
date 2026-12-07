@@ -1,5 +1,11 @@
-# A mutant that survives goes here, one per line, with the reason it is equivalent behavior:
-#   src/lib.rs:4 # swapping the operand order is the same arithmetic
+# A mutant that survives goes here, one per line, with the reason it is equivalent behavior. Name
+# the file and the mutation as cargo-mutants prints it, past its `file:line:column: `:
+#   src/lib.rs: replace + with - in add # swapping the operand order is the same arithmetic
+# Such an entry holds while lines above the mutant change. When the same mutation survives more
+# than once in one function, one entry ending `(N mutants)` covers exactly N of them:
+#   src/lib.rs: replace | with ^ in Flags::bits (2 mutants) # the flags never share a bit
 # A line without a reason is refused, and a line naming a survivor that no longer exists is
-# refused too, so this list can only shrink by a diff that says why.
-src/lib.rs:16 # `sum > 100` to `sum >= 100` is the same function: at 100 both arms return 100
+# refused too, so this list can only shrink by a diff that says why. The old `<file>:<line> #
+# <reason>` form is still read, with a warning, until helpers/mutants_exempts_convert.py in the
+# template rewrites it.
+src/lib.rs: replace > with >= in saturating_add_percent # `sum > 100` to `sum >= 100` is the same function: at 100 both arms return 100
