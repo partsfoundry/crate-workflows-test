@@ -1,0 +1,36 @@
+# The template's gates run directly against this crate, for the cases a green caller run cannot
+# show: a refusal must refuse, and a warning must be printed. The template is checked out at the
+# commit mutation.yml pins, so the cases follow each adoption of a release.
+name: template tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mutation-exemptions:
+    name: mutation exemptions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: the pinned template commit
+        id: pin
+        run: |
+          sha="$(sed -n 's|.*uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@\([0-9a-f]\{40\}\).*|\1|p' .github/workflows/mutation.yml)"
+          [ -n "$sha" ] || { echo "::error::.github/workflows/mutation.yml pins no template commit"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: partsfoundry/crate-workflows
+          ref: ${{ steps.pin.outputs.sha }}
+          path: .crate-workflows
+          persist-credentials: false
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-mutants@27.1.0
+      - run: sh template-tests/mutation-exemptions.sh .crate-workflows
