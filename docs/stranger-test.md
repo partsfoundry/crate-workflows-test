@@ -28,8 +28,8 @@ Last run: 2026-12-23
 
 Result of that run: the stranger built the crate, passed its tests, verified its one Kani proof and
 turned its falsification patch red, but failed to build and prove it from the README alone because
-the README omits the build command, the Kani prerequisite and the patch procedure. It found 20
-findings. The report is
+the README omits the build command, the C linker prerequisite, the Kani prerequisite and the patch
+procedure. It found 20 findings. The report is
 [docs/stranger-test-runs/2026-12-23.md](stranger-test-runs/2026-12-23.md). That copy rewords one
 line of the original so the spelling check passes: line 135 replaces a quoted term and a short
 organization name with plain words. Issues record the findings in the report's order:
