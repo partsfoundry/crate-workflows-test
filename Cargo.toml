@@ -5,10 +5,13 @@ edition = "2024"
 description = "A throwaway crate that runs every shared workflow of partsfoundry/crate-workflows, so a change there is proven before a crate adopts it; never published"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
+# The crate never publishes, so no docs.rs page exists; the repository field still points a
+# holder of the package at the project.
+repository = "https://github.com/partsfoundry/crate-workflows-test"
 # A fixture that nobody publishes: its release dry run takes the cargo package path, as every crate
 # held from crates.io does. The include patterns are unanchored on purpose: they match at any depth,
 # so a release job that leaves its own files inside the crate's tree fails the rehearsal here.
-include = ["src/", "LICENSE-*", "README.md", "CHANGELOG.md"]
+include = ["src/", "falsifications/", "LICENSE-*", "README.md", "CHANGELOG.md"]
 publish = false
 
 [lints.rust]
