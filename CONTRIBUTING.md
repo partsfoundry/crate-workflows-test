@@ -52,7 +52,8 @@ commits, not the working tree.
 
 These commands do not cover every job. Also run `cargo fmt --check`,
 `cargo clippy --all-targets -- -D warnings` and `cargo test`. The `coverage`, `miri build`,
-`supply-chain` and `mutation-diff` jobs run on the pull request.
+`supply-chain` and `mutation-diff` jobs run on the pull request. The `clippy` job also lints
+`src/proofs.rs`, which the local Clippy command does not compile.
 
 - `standalone.py` checks the crate's files, manifest, vocabulary, rustfmt channel and README
   headings. The `standalone` job also runs rustdoc and the prose, naming, link and spelling checks,
