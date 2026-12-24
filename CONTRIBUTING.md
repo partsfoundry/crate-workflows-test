@@ -50,6 +50,10 @@ Replace `12` with the pull request number for the `Held on` check. The commands 
 and a logged-in GitHub command line tool, `gh`. Commit first: the dependency and semver rules compare
 commits, not the working tree.
 
+These commands do not cover every job. Also run `cargo fmt --check`,
+`cargo clippy --all-targets -- -D warnings` and `cargo test`. The `coverage`, `miri build`,
+`supply-chain` and `mutation-diff` jobs run on the pull request.
+
 - `standalone.py` checks the crate's files, manifest, vocabulary, rustfmt channel and README
   headings. The `standalone` job also runs rustdoc and the prose, naming, link and spelling checks,
   whose commands are in that job in the template's `.github/workflows/check.yml`.
