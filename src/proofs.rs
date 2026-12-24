@@ -10,7 +10,6 @@ use crate::saturating_add_percent;
 #[kani::proof]
 fn saturating_add_percent_capped() {
     let a: u8 = kani::any();
-    kani::assume(a <= 100);
     let b: u8 = kani::any();
     assert!(saturating_add_percent(a, b) <= 100);
 }

@@ -22,9 +22,9 @@ assert_eq!(crate_workflows_test::saturating_add_percent(60, 60), 100);
 
 ## What is proven
 
-- The result of `saturating_add_percent` never exceeds 100 for every first percentage up to 100
-  and every second byte. The Kani harness `proofs::saturating_add_percent_capped` carries the
-  proof, and the falsification patch turns it red at its assertion.
+- The result of `saturating_add_percent` never exceeds 100 for any pair of bytes. The Kani harness
+  `proofs::saturating_add_percent_capped` carries the proof, and the falsification patch turns it
+  red at its assertion.
 
 ## Building and testing
 
