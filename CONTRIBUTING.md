@@ -24,3 +24,43 @@ the trailer, whoever wrote it. An outside contributor needs neither the hook nor
 - A dependency new to the graph holds the pull request until a maintainer approves it, and so does a
   breaking change against the last release. The hold check stays red until the maintainer clears
   the hold.
+
+## Running the gates locally
+
+The gates are the jobs of the shared workflows in
+[partsfoundry/crate-workflows](https://github.com/partsfoundry/crate-workflows). Each job and its
+rules are in
+[docs/reusable-workflows.md](https://github.com/partsfoundry/crate-workflows/blob/main/docs/reusable-workflows.md)
+and [docs/nife-gates.md](https://github.com/partsfoundry/crate-workflows/blob/main/docs/nife-gates.md).
+Clone that repository and check out the commit that `.github/workflows/` pins, then run these
+commands from this repository's root, replacing `/path/to/crate-workflows` with the clone's path:
+
+```sh
+template=/path/to/crate-workflows
+base=$(git merge-base HEAD origin/main)
+python3 "$template/helpers/standalone.py" --manifest-dir . --allow-unpublished
+python3 "$template/helpers/falsify.py" --check --exact-patches --require-regions
+python3 "$template/helpers/falsify.py"
+git diff --unified=1000000 "$base" HEAD | python3 "$template/helpers/architect-label-rules.py" --base-rev "$base" --owner partsfoundry
+sh "$template/helpers/semver-rule.sh" Cargo.toml "$base" semver-findings.txt
+sh "$template/helpers/held-on-check.sh" partsfoundry/crate-workflows-test 12
+```
+
+Replace `12` with the pull request number for the `Held on` check. The commands need `python3`, `jq`
+and a logged-in GitHub command line tool, `gh`. Commit first: the dependency and semver rules compare
+commits, not the working tree.
+
+- `standalone.py` checks the crate's files, manifest, vocabulary, rustfmt channel and README
+  headings. The `standalone` job also runs rustdoc and the prose, naming, link and spelling checks,
+  whose commands are in that job in the template's `.github/workflows/check.yml`.
+- `falsify.py --check` checks each harness record and patch without Kani. `falsify.py` replays each
+  patch and requires its harness to fail, after Kani is installed as `README.md` says.
+- `architect-label-rules.py` exits 0 when a dependency new to the graph holds the pull request and 1
+  when none is new. The labeler adds `needs-architect`, and a maintainer clears the hold.
+- `semver-rule.sh` needs `cargo-semver-checks`, installed with
+  `cargo install --locked cargo-semver-checks`. It compares against the last release. This crate has
+  none, so the rule finds no break here, whatever the change. It can leave `semver-findings.txt`,
+  `semver-report.txt` and `semver.err` in the working tree; delete them.
+- `held-on-check.sh` reports each `Held on` line's target as merged or still holding, and prints
+  nothing when there is no such line. The hold check also reads `needs-architect` and `held-by-lane`
+  on the pull request.
