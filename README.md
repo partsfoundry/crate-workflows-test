@@ -5,20 +5,39 @@
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](https://github.com/partsfoundry/crate-workflows-test#license)
 [![minimum Rust version](https://img.shields.io/badge/rust-1.85%2B-blue.svg)](https://github.com/partsfoundry/crate-workflows-test/blob/main/Cargo.toml)
 
-The reference canary for the shared crate workflows of partsfoundry/crate-workflows: one function
-with its tests, one proof, and a falsification patch. This repository adopts releases of
-partsfoundry/crate-workflows so that every shared workflow runs against it. The rule is to adopt
-each release before any crate depends on it; `CHANGELOG.md` lists the adoptions and the releases
-skipped. It stays in place as the organization's canary; no plan deletes it. Its release path runs with `dry-run` only, and the
-manifest carries `publish = false`, so the rehearsal takes the `cargo package` path and nothing
-here reaches crates.io.
+The reference canary for the shared crate workflows of
+[partsfoundry/crate-workflows](https://github.com/partsfoundry/crate-workflows): one function with
+its tests, one proof, and a falsification patch. This repository adopts releases of the template so
+that every
+[shared workflow](https://github.com/partsfoundry/crate-workflows/tree/main/.github/workflows) runs
+against it. The rule is to adopt each release before any crate depends on it; `CHANGELOG.md` lists
+the adoptions and the releases skipped. It stays in place as the organization's canary; no plan
+deletes it. Its release path runs with `dry-run` only, and the manifest carries `publish = false`,
+so the rehearsal takes the `cargo package` path and nothing here reaches crates.io.
 
 ## EXAMPLES
 
-```rust
-assert_eq!(crate_workflows_test::saturating_add_percent(30, 40), 70);
-assert_eq!(crate_workflows_test::saturating_add_percent(60, 60), 100);
+The crate is not published, so a project adds it by path from a local clone. In an empty directory,
+clone this repository and create the project beside the clone:
+
+```sh
+git clone https://github.com/partsfoundry/crate-workflows-test
+cargo new use-example
+cd use-example
+cargo add --path ../crate-workflows-test
 ```
+
+Put this in `src/main.rs` and run it with `cargo run`:
+
+```rust
+fn main() {
+    assert_eq!(crate_workflows_test::saturating_add_percent(30, 40), 70);
+    assert_eq!(crate_workflows_test::saturating_add_percent(60, 60), 100);
+}
+```
+
+`cargo run` prints nothing when the assertions hold. This repository's `cargo test` does not
+compile the README example; it runs the example in `src/lib.rs`.
 
 ## What is proven
 
