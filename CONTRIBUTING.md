@@ -10,10 +10,15 @@ Outside contributions are welcome and are reviewed by what the diff does and wha
 Contributors may use any tools they like. Whether to say which is up to the author; the project
 neither requires nor forbids it.
 
+The maintainers' own agents end every commit message with a `Co-Authored-By:` trailer that names
+the model. The `.githooks/commit-msg` hook holds them to it. The hook is off in a fresh clone, and
+`git config core.hooksPath .githooks` enables it. Once enabled, it refuses every message without
+the trailer, whoever wrote it. An outside contributor needs neither the hook nor the trailer.
+
 ## What the gates will ask of a change
 
-- The crate stays `no_std`-friendly, dual licensed `MIT OR Apache-2.0`, and free of vocabulary
-  from any other tree (the `standalone` job reads for it).
+- The crate uses the standard library, is dual licensed `MIT OR Apache-2.0`, and is free of
+  vocabulary from any other tree (the `standalone` job reads for it).
 - A proof harness carries a falsification patch, or a reason of at least 200 characters that it
   cannot.
 - A dependency new to the graph holds the pull request until a maintainer approves it, and so does a
