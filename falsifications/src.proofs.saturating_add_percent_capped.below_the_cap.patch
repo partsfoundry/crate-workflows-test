@@ -1,0 +1,15 @@
+Region: 1 src/lib.rs saturating_add_percent sha256:29027b9a6bc7a9c6b190a449a9d0bd26e8f40df359bc75eedacfe28b313791ed
+
+diff --git a/src/lib.rs b/src/lib.rs
+index 3564d33..3b545e3 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -30,7 +30,7 @@
+ #[must_use]
+ pub const fn saturating_add_percent(a: u8, b: u8) -> u8 {
+     let sum = a.saturating_add(b);
+-    if sum > 100 { 100 } else { sum }
++    if sum > 100 { 100 } else { 0 }
+ }
+ 
+ #[cfg(kani)]

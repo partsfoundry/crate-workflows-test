@@ -7,7 +7,7 @@
 
 The reference canary for the shared crate workflows of
 [partsfoundry/crate-workflows](https://github.com/partsfoundry/crate-workflows): one function with
-its tests, one proof, and a falsification patch. This repository adopts releases of the template so
+its tests, one proof, and two falsification patches. This repository adopts releases of the template so
 that every
 [shared workflow](https://github.com/partsfoundry/crate-workflows/tree/main/.github/workflows) runs
 against it. The rule is to adopt each release before any crate depends on it; `CHANGELOG.md` lists
@@ -41,8 +41,9 @@ runs this README example as a documentation test, along with the example in `src
 
 ## What is proven
 
-- The result of `saturating_add_percent` never exceeds 100 for any pair of bytes. The Kani harness
-  `proofs::saturating_add_percent_capped` carries the proof, and the falsification patch turns it
+- The result of `saturating_add_percent` is the exact sum of its two arguments when the sum is at
+  most 100, and 100 when it is above. The Kani harness
+  `proofs::saturating_add_percent_capped` carries the proof, and each falsification patch turns it
   red at its assertion.
 
 ## Building and testing
@@ -58,11 +59,11 @@ cargo test
 
 ### Running the proofs
 
-The proof uses Kani 0.68.0. Install it before the first `cargo kani`, with network access for the
+The proof uses Kani 0.69.0. Install it before the first `cargo kani`, with network access for the
 setup step:
 
 ```sh
-cargo install --locked kani-verifier --version 0.68.0
+cargo install --locked kani-verifier --version 0.69.0
 cargo kani setup
 ```
 
@@ -79,12 +80,15 @@ is a failure.
 
 ### Running one falsification patch
 
-The patch is `falsifications/src.proofs.saturating_add_percent_capped.patch`. It weakens the clamp
-so the harness fails at its own assertion. Apply it, run the proof to see the failure, and undo it:
+Two patches break the function, and each makes the harness fail at its own assertion.
+`falsifications/src.proofs.saturating_add_percent_capped.patch` weakens the clamp.
+`falsifications/src.proofs.saturating_add_percent_capped.below_the_cap.patch` returns 0 for a sum
+of at most 100. Apply one, run the proof to see the failure, and undo it. The commands below use
+the first:
 
 ```sh
 patch -p1 --no-backup-if-mismatch < falsifications/src.proofs.saturating_add_percent_capped.patch
-cargo kani   # fails at assertion failed: saturating_add_percent(a, b) <= 100
+cargo kani   # fails at assertion failed: saturating_add_percent(a, b) == expected
 patch -R -p1 --no-backup-if-mismatch < falsifications/src.proofs.saturating_add_percent_capped.patch
 ```
 
