@@ -2,7 +2,7 @@
 name = "crate_workflows_test"
 version = "0.1.0"
 edition = "2024"
-description = "A throwaway crate that runs every shared workflow of partsfoundry/crate-workflows, so a change there is proven before a crate adopts it; never published"
+description = "The organization's reference canary for the shared workflows of partsfoundry/crate-workflows: it stays in place and runs every shared workflow, so a change there is proven before a crate adopts it; never published"
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
 # The crate never publishes, so no docs.rs page exists; the repository field still points a
