@@ -2,7 +2,7 @@
 //! and 100 when it is above.
 //!
 //! The lint pass (`clippy --cfg kani`) compiles this module against the template's shim, and the
-//! real proof runs in proofs.yml. The record below is the falsification gate's form: the named
+//! real proof runs in proofs.yml. The record below is the falsification gate's form: each named
 //! patch must apply, and must turn this harness red at its own assertion.
 
 use crate::saturating_add_percent;
