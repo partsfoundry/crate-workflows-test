@@ -11,7 +11,7 @@
 /// assert_eq!(crate_workflows_test::saturating_add_percent(60, 60), 100);
 /// assert_eq!(crate_workflows_test::saturating_add_percent(30, 40), 70);
 /// ```
-pub fn saturating_add_percent(a: u8, b: u8) -> u8 {
+pub const fn saturating_add_percent(a: u8, b: u8) -> u8 {
     let sum = a.saturating_add(b);
     if sum > 100 { 100 } else { sum }
 }
@@ -34,5 +34,14 @@ mod tests {
     fn exact_sum_passes_through() {
         assert_eq!(saturating_add_percent(30, 40), 70);
         assert_eq!(saturating_add_percent(0, 0), 0);
+    }
+
+    const SATURATING_IN_CONST: u8 = saturating_add_percent(60, 60);
+    const EXACT_IN_CONST: u8 = saturating_add_percent(30, 40);
+
+    #[test]
+    fn usable_in_a_const_item() {
+        assert_eq!(SATURATING_IN_CONST, 100);
+        assert_eq!(EXACT_IN_CONST, 70);
     }
 }
