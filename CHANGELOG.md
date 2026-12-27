@@ -8,9 +8,6 @@ sentence beside it.
 - First version.
 - The manifest carries `publish = false` and an unanchored `include` list, so the release dry run
   rehearses the `cargo package` path a held crate takes.
-- As of 2026-12-23, the callers pin
-  `partsfoundry/crate-workflows@894ab0b3168d3c16732504d09461661967a17da0` (release v36). The files
-  in `.github/workflows/` hold the pin in force.
 
 ## Adopted releases
 
@@ -40,6 +37,9 @@ v26, v27, v28, v30, v31, v32 or v33.
 - v34, 2026-12-17.
 - v35, 2026-12-21.
 - v36, 2026-12-23.
+- v37, 2026-12-26.
+- v38, 2026-12-26.
+- v39, 2026-12-27.
 
 ## BUGS
 
