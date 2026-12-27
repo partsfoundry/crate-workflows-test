@@ -16,6 +16,7 @@ publish = false
 
 [lints.rust]
 missing_docs = "deny"
+unsafe_code = "forbid"
 unsafe_op_in_unsafe_fn = "deny"
 # The model checker sets cfg(kani) and cargo does not know it; without this line, -D warnings
 # refuses every proof module in the ordinary lint pass.
