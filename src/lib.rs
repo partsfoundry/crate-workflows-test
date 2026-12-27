@@ -20,6 +20,14 @@
 /// assert_eq!(crate_workflows_test::saturating_add_percent(50, 50), 100);
 /// assert_eq!(crate_workflows_test::saturating_add_percent(150, 0), 100);
 /// ```
+///
+/// The result must be used: dropping it gives an `unused_must_use` warning.
+///
+/// ```compile_fail
+/// #![deny(unused_must_use)]
+/// crate_workflows_test::saturating_add_percent(30, 40);
+/// ```
+#[must_use]
 pub const fn saturating_add_percent(a: u8, b: u8) -> u8 {
     let sum = a.saturating_add(b);
     if sum > 100 { 100 } else { sum }
