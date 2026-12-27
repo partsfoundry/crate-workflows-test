@@ -36,8 +36,8 @@ fn main() {
 }
 ```
 
-`cargo run` prints nothing when the assertions hold. This repository's `cargo test` does not
-compile the README example; it runs the example in `src/lib.rs`.
+`cargo run` prints nothing when the assertions hold. This repository's `cargo test` compiles and
+runs this README example as a documentation test, along with the example in `src/lib.rs`.
 
 ## What is proven
 
