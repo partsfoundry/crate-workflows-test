@@ -25,6 +25,6 @@ permissions:
 
 jobs:
   agent-review:
-    uses: partsfoundry/crate-workflows/.github/workflows/agent-review.yml@bb681799cb45ce24a3178544d2db50a4074513d4
+    uses: partsfoundry/crate-workflows/.github/workflows/agent-review.yml@bb681799cb45ce24a3178544d2db50a4074513d4 # v0
     with:
       pull-request: ${{ inputs.pull-request || 0 }}
