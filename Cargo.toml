@@ -1,6 +1,6 @@
 [package]
 name = "crate_workflows_test"
-version = "0.1.0-pre.1"
+version = "0.1.0"
 edition = "2024"
 description = "The organization's reference canary for the shared workflows of partsfoundry/crate-workflows: it stays in place and runs every shared workflow, so a change there is proven before a crate adopts it; never published"
 rust-version = "1.85"
@@ -12,6 +12,7 @@ repository = "https://github.com/partsfoundry/crate-workflows-test"
 # held from crates.io does. The include patterns are unanchored on purpose: they match at any depth,
 # so a release job that leaves its own files inside the crate's tree fails the rehearsal here.
 include = ["src/", "falsifications/", "LICENSE-*", "README.md", "CHANGELOG.md"]
+publish = false
 
 [lints.rust]
 missing_docs = "deny"
