@@ -1,0 +1,20 @@
+name: probe merge queue graphql
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          echo "== default branch"
+          gh api graphql -f query='{ repository(owner:"partsfoundry", name:"crate-workflows-test") { defaultBranchRef { name } mergeQueue(branch:"main") { id entries(first:10) { pageInfo { hasNextPage } nodes { position pullRequest { number } headCommit { oid } } } } } }' || echo "mergeQueue query failed rc=$?"
+          echo "== pull request timeline"
+          gh api graphql -f query='{ repository(owner:"partsfoundry", name:"crate-workflows-test") { pullRequest(number:116) { headRefOid state baseRefName timelineItems(last:1, itemTypes:[BASE_REF_CHANGED_EVENT, AUTOMATIC_BASE_CHANGE_SUCCEEDED_EVENT]) { nodes { __typename } } } } }' || echo "timeline query failed rc=$?"
+          echo "== done"
