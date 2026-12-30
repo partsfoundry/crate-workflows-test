@@ -1,6 +1,7 @@
 name: probe merge queue graphql
 on:
-  workflow_dispatch:
+  push:
+    branches: [trial-626-probe]
 permissions:
   contents: read
   pull-requests: read
