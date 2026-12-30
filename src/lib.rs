@@ -7,6 +7,9 @@
 
 #![cfg_attr(doctest, doc = include_str!("../README.md"))]
 
+/// A temporary public item for the release names gate exercise.
+pub struct UnratifiedNameProbe;
+
 /// Adds two percentages, saturating at 100.
 ///
 /// Each argument may be any `u8`, including a value above 100; neither is checked against 100.
